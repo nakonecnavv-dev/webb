@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Browse all LearnIT courses with search and filters." />
+    <title>Courses | LearnIT</title>
+  </head>
+  <body class="page page--courses">
+    <header class="site-header">
+      <a class="site-header__logo" href="index.html" aria-label="LearnIT home">LearnIT</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Home</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="courses.html" aria-current="page">Courses</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="enrollment.html">Enrollment</a></li>
+        </ul>
+      </nav>
+      <a class="site-header__signin" href="signin.html">Sign In</a>
+    </header>
+
+    <main class="main">
+      <h1 class="main__title">All courses</h1>
+
+      <form class="search" role="search" action="courses.html" method="get">
+        <label class="search__label" for="search">Search courses</label>
+        <input class="search__input" id="search" name="q" type="search" placeholder="Search courses" />
+      </form>
+
+      <div class="layout">
+        <aside class="filters" aria-labelledby="filters-title">
+          <h2 class="filters__title" id="filters-title">Filters</h2>
+          <form class="filters__form" action="courses.html" method="get">
+            <div class="filters__group">
+              <label class="filters__label" for="category">Category</label>
+              <select class="filters__select" id="category" name="category">
+                <option value="">All</option>
+                <option value="web-development">Web Development</option>
+                <option value="data-and-ai">Data and AI</option>
+                <option value="design">Design</option>
+                <option value="devops">DevOps</option>
+              </select>
+            </div>
+
+            <div class="filters__group">
+              <label class="filters__label" for="level">Level</label>
+              <select class="filters__select" id="level" name="level">
+                <option value="">Any</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+
+            <div class="filters__group">
+              <label class="filters__label" for="price">Price</label>
+              <select class="filters__select" id="price" name="price">
+                <option value="">Any</option>
+                <option value="free">Free</option>
+                <option value="paid">Paid</option>
+              </select>
+            </div>
+          </form>
+        </aside>
+
+        <section class="catalog" aria-labelledby="catalog-title">
+          <h2 class="catalog__title" id="catalog-title">Course list</h2>
+
+          <div class="catalog__list">
+            <article class="course-card">
+              <picture class="course-card__picture">
+                <source
+                  type="image/webp"
+                  srcset="assets/images/course-python-360.webp 360w, assets/images/course-python-768.webp 768w, assets/images/course-python-1280.webp 1280w"
+                  sizes="(max-width: 768px) 100vw, 33vw" />
+                <img class="course-card__image" src="assets/images/course-python-768.webp" width="768" height="432" alt="Python for Beginners course cover" loading="lazy" />
+              </picture>
+              <span class="course-card__badge">Popular</span>
+              <h3 class="course-card__title">Python for Beginners</h3>
+              <p class="course-card__meta">Instructor name · Beginner</p>
+              <p class="course-card__rating">★ 4.8 (120 reviews)</p>
+              <p class="course-card__price">$49</p>
+              <a class="course-card__link" href="course-details.html" aria-label="View details of Python for Beginners">View details</a>
+            </article>
+
+            <article class="course-card">
+              <picture class="course-card__picture">
+                <source
+                  type="image/webp"
+                  srcset="assets/images/course-cloud-360.webp 360w, assets/images/course-cloud-768.webp 768w, assets/images/course-cloud-1280.webp 1280w"
+                  sizes="(max-width: 768px) 100vw, 33vw" />
+                <img class="course-card__image" src="assets/images/course-cloud-768.webp" width="768" height="432" alt="React Essentials course cover" loading="lazy" />
+              </picture>
+              <span class="course-card__badge">Popular</span>
+              <h3 class="course-card__title">React Essentials</h3>
+              <p class="course-card__meta">Instructor name · Beginner</p>
+              <p class="course-card__rating">★ 4.8 (120 reviews)</p>
+              <p class="course-card__price">$49</p>
+              <a class="course-card__link" href="course-details.html" aria-label="View details of React Essentials">View details</a>
+            </article>
+
+            <article class="course-card">
+              <picture class="course-card__picture">
+                <source
+                  type="image/webp"
+                  srcset="assets/images/course-security-360.webp 360w, assets/images/course-security-768.webp 768w, assets/images/course-security-1280.webp 1280w"
+                  sizes="(max-width: 768px) 100vw, 33vw" />
+                <img class="course-card__image" src="assets/images/course-security-768.webp" width="768" height="432" alt="SQL and PostgreSQL course cover" loading="lazy" />
+              </picture>
+              <span class="course-card__badge">Popular</span>
+              <h3 class="course-card__title">SQL and PostgreSQL</h3>
+              <p class="course-card__meta">Instructor name · Beginner</p>
+              <p class="course-card__rating">★ 4.8 (120 reviews)</p>
+              <p class="course-card__price">$49</p>
+              <a class="course-card__link" href="course-details.html" aria-label="View details of SQL and PostgreSQL">View details</a>
+            </article>
+
+            <article class="course-card">
+              <picture class="course-card__picture">
+                <source
+                  type="image/webp"
+                  srcset="assets/images/hero-360.webp 360w, assets/images/hero-768.webp 768w, assets/images/hero-1280.webp 1280w"
+                  sizes="(max-width: 768px) 100vw, 33vw" />
+                <img class="course-card__image" src="assets/images/hero-768.webp" width="768" height="432" alt="UI/UX with Figma course cover" loading="lazy" />
+              </picture>
+              <span class="course-card__badge">Popular</span>
+              <h3 class="course-card__title">UI/UX with Figma</h3>
+              <p class="course-card__meta">Instructor name · Beginner</p>
+              <p class="course-card__rating">★ 4.8 (120 reviews)</p>
+              <p class="course-card__price">$49</p>
+              <a class="course-card__link" href="course-details.html" aria-label="View details of UI/UX with Figma">View details</a>
+            </article>
+
+            <article class="course-card">
+              <picture class="course-card__picture">
+                <source
+                  type="image/webp"
+                  srcset="assets/images/course-cloud-360.webp 360w, assets/images/course-cloud-768.webp 768w, assets/images/course-cloud-1280.webp 1280w"
+                  sizes="(max-width: 768px) 100vw, 33vw" />
+                <img class="course-card__image" src="assets/images/course-cloud-768.webp" width="768" height="432" alt="Docker for Developers course cover" loading="lazy" />
+              </picture>
+              <span class="course-card__badge">Popular</span>
+              <h3 class="course-card__title">Docker for Developers</h3>
+              <p class="course-card__meta">Instructor name · Beginner</p>
+              <p class="course-card__rating">★ 4.8 (120 reviews)</p>
+              <p class="course-card__price">$49</p>
+              <a class="course-card__link" href="course-details.html" aria-label="View details of Docker for Developers">View details</a>
+            </article>
+
+            <article class="course-card">
+              <picture class="course-card__picture">
+                <source
+                  type="image/webp"
+                  srcset="assets/images/course-data-360.webp 360w, assets/images/course-data-768.webp 768w, assets/images/course-data-1280.webp 1280w"
+                  sizes="(max-width: 768px) 100vw, 33vw" />
+                <img class="course-card__image" src="assets/images/course-data-768.webp" width="768" height="432" alt="Data Analysis course cover" loading="lazy" />
+              </picture>
+              <span class="course-card__badge">Popular</span>
+              <h3 class="course-card__title">Data Analysis</h3>
+              <p class="course-card__meta">Instructor name · Beginner</p>
+              <p class="course-card__rating">★ 4.8 (120 reviews)</p>
+              <p class="course-card__price">$49</p>
+              <a class="course-card__link" href="course-details.html" aria-label="View details of Data Analysis">View details</a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__text">&copy; 2026 LearnIT. All rights reserved.</p>
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <a class="site-footer__link" href="index.html">Home</a>
+        <a class="site-footer__link" href="enrollment.html">Enrollment</a>
+      </nav>
+    </footer>
+  </body>
+</html>

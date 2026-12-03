@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sign in to your LearnIT account." />
+    <title>Sign In | LearnIT</title>
+  </head>
+  <body class="page page--signin">
+    <header class="site-header">
+      <a class="site-header__logo" href="index.html" aria-label="LearnIT home">LearnIT</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Home</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="courses.html">Courses</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="enrollment.html">Enrollment</a></li>
+        </ul>
+      </nav>
+      <a class="site-header__signin site-header__signin--active" href="signin.html" aria-current="page">Sign In</a>
+    </header>
+
+    <main class="main">
+      <section class="auth" aria-labelledby="auth-title">
+        <h1 class="auth__title" id="auth-title">Sign In</h1>
+        <p class="auth__subtitle">Welcome back! Enter your details to access your courses.</p>
+
+        <form class="auth-form" action="signin.html" method="post">
+          <div class="auth-form__field">
+            <label class="auth-form__label" for="email">Email</label>
+            <input class="auth-form__input" id="email" name="email" type="email" placeholder="Enter your email" autocomplete="email" required aria-required="true" />
+          </div>
+
+          <div class="auth-form__field">
+            <label class="auth-form__label" for="password">Password</label>
+            <input class="auth-form__input" id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required aria-required="true" />
+          </div>
+
+          <div class="auth-form__field auth-form__field--checkbox">
+            <input class="auth-form__checkbox" id="remember" name="remember" type="checkbox" />
+            <label class="auth-form__label" for="remember">Remember me</label>
+          </div>
+
+          <button class="auth-form__submit" type="submit">Sign In</button>
+        </form>
+
+        <p class="auth__footer">
+          Don't have an account yet? <a class="auth__link" href="enrollment.html">Enroll in a course</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__text">&copy; 2026 LearnIT. All rights reserved.</p>
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <a class="site-footer__link" href="index.html">Home</a>
+        <a class="site-footer__link" href="courses.html">Courses</a>
+        <a class="site-footer__link" href="enrollment.html">Enrollment</a>
+      </nav>
+    </footer>
+  </body>
+</html>
