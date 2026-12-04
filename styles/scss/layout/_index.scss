@@ -1,0 +1,90 @@
+@use '../abstracts' as *;
+
+// Header
+.site-header {
+  @include flex-row(spacing(2), center, space-between);
+  @include container;
+  flex-wrap: wrap;
+  padding-block: spacing(2);
+  border-bottom: 1px solid $color-border;
+  background: $color-bg-default;
+}
+
+.site-header__logo {
+  font-family: $font-heading;
+  font-size: rem(24px);
+  font-weight: 700;
+  color: $color-accent-primary;
+  text-decoration: none;
+}
+
+.site-nav__list {
+  @include flex-row(spacing(3), center, flex-start);
+  list-style: none;
+}
+
+.site-nav__link {
+  padding-block: spacing(0.5);
+  color: $color-text-primary;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-accent-primary;
+  }
+
+  &--active {
+    color: $color-accent-primary;
+    font-weight: 600;
+  }
+}
+
+.site-header__signin {
+  @include button-primary;
+}
+
+// Main content wrapper
+.main {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: spacing(6);
+  padding-block: spacing(4);
+}
+
+.layout {
+  display: grid;
+  gap: $grid-gutter-mobile;
+
+  @include respond-to(desktop) {
+    grid-template-columns: repeat($grid-columns-desktop, minmax(0, 1fr));
+    gap: $grid-gutter-desktop;
+  }
+}
+
+// Footer
+.site-footer {
+  @include flex-row(spacing(2), center, space-between);
+  @include container;
+  flex-wrap: wrap;
+  padding-block: spacing(4);
+  border-top: 1px solid $color-border;
+  background: $color-bg-surface;
+}
+
+.site-footer__text {
+  font-size: rem(14px);
+  line-height: rem(20px);
+}
+
+.site-footer__nav {
+  @include flex-row(spacing(2));
+}
+
+.site-footer__link {
+  color: $color-text-primary;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-accent-primary;
+  }
+}

@@ -1,0 +1,253 @@
+@use '../abstracts' as *;
+
+// Home
+.page--home {
+  .hero {
+    display: grid;
+    gap: spacing(3);
+    align-items: center;
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat($grid-columns-desktop, minmax(0, 1fr));
+      gap: $grid-gutter-desktop;
+    }
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(2);
+
+    @include respond-to(desktop) {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  .hero__picture {
+    @include respond-to(desktop) {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  .hero__image {
+    border-radius: $radius-md;
+  }
+
+  .categories {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(3);
+    padding: spacing(4) 0;
+  }
+
+  .categories__list {
+    display: grid;
+    gap: spacing(2);
+    list-style: none;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: $grid-gutter-desktop;
+    }
+  }
+
+  .popular {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(3);
+  }
+
+  .popular__list {
+    display: grid;
+    gap: spacing(3);
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: $grid-gutter-desktop;
+    }
+  }
+}
+
+// Courses catalog
+.page--courses {
+  .search {
+    max-width: 520px;
+  }
+
+  .layout {
+    @include respond-to(desktop) {
+      > .filters {
+        grid-column: span 3;
+      }
+
+      > .catalog {
+        grid-column: span 9;
+      }
+    }
+  }
+
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(2);
+    align-self: start;
+    padding: spacing(3);
+    border-radius: $radius-md;
+    background: $color-bg-surface;
+  }
+
+  .filters__group {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(0.5);
+  }
+
+  .catalog {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(3);
+  }
+
+  .catalog__list {
+    display: grid;
+    gap: spacing(3);
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: $grid-gutter-desktop;
+    }
+  }
+}
+
+// Course details
+.page--details {
+  .course {
+    display: grid;
+    gap: spacing(4);
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat($grid-columns-desktop, minmax(0, 1fr));
+      gap: $grid-gutter-desktop;
+    }
+  }
+
+  .course__content {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(3);
+
+    @include respond-to(desktop) {
+      grid-column: span 8;
+    }
+  }
+
+  .course__image {
+    border-radius: $radius-md;
+  }
+
+  .course__title {
+    @include heading(h1);
+  }
+
+  .course__section {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(1);
+  }
+
+  .review {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(0.5);
+    padding: spacing(2);
+    border-radius: $radius-md;
+    background: $color-bg-surface;
+  }
+
+  .purchase {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(1);
+    align-self: start;
+    padding: spacing(3);
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+
+    @include respond-to(desktop) {
+      grid-column: span 4;
+    }
+  }
+
+  .purchase__price {
+    font-family: $font-heading;
+    font-size: rem(32px);
+    font-weight: 700;
+  }
+}
+
+// Enrollment
+.page--enrollment {
+  .enrollment {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(2);
+
+    @include respond-to(desktop) {
+      grid-column: span 8;
+    }
+  }
+
+  .enroll-form {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(2);
+  }
+
+  .enroll-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(0.5);
+  }
+
+  .enroll-form__field--checkbox {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .enroll-form__fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .enroll-form__legend {
+    margin-bottom: spacing(1);
+    font-weight: 600;
+  }
+
+  .summary {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(1);
+    align-self: start;
+    padding: spacing(3);
+    border-radius: $radius-md;
+    background: $color-bg-surface;
+
+    @include respond-to(desktop) {
+      grid-column: span 4;
+    }
+  }
+}

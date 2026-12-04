@@ -1,0 +1,11 @@
+@use '../abstracts' as *;
+
+:root {
+  --color-bg-default: #{$color-bg-default};
+  --color-bg-surface: #{$color-bg-surface};
+  --color-text-primary: #{$color-text-primary};
+  --color-accent-primary: #{$color-accent-primary};
+  --color-accent-secondary: #{$color-accent-secondary};
+  --color-border: #{$color-border};
+  --color-primary-hover: #{$color-primary-hover};
+}

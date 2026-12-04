@@ -1,0 +1,110 @@
+@use '../abstracts' as *;
+
+// Buttons
+.hero__button,
+.purchase__button,
+.enroll-form__submit,
+.enroll-box__button,
+.filters__submit {
+  @include button-primary;
+}
+
+// Cards
+.course-card,
+.category-card {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(1);
+  padding: spacing(2);
+  border-radius: $radius-md;
+  background: $color-bg-surface;
+  color: $color-text-primary;
+  text-decoration: none;
+}
+
+.category-card {
+  background: $color-bg-default;
+  padding: spacing(3);
+}
+
+.course-card__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.course-card__title {
+  @include heading(h3);
+}
+
+.course-card__meta,
+.course-card__rating {
+  font-size: rem(14px);
+  line-height: rem(20px);
+  opacity: 0.8;
+}
+
+.course-card__price {
+  font-family: $font-heading;
+  font-size: rem(24px);
+  font-weight: 700;
+}
+
+.course-card__link {
+  color: $color-accent-primary;
+  font-weight: 600;
+}
+
+// Badges
+.course-card__badge,
+.course__badge {
+  align-self: flex-start;
+  padding: spacing(0.5) spacing(1);
+  border-radius: 4px;
+  background: $color-border;
+  font-size: rem(12px);
+  font-weight: 600;
+}
+
+// Forms and inputs
+.search__label,
+.filters__label,
+.enroll-form__label {
+  display: block;
+  font-size: rem(14px);
+  line-height: rem(20px);
+  font-weight: 600;
+}
+
+.search__input,
+.filters__select,
+.enroll-form__input,
+.enroll-form__select,
+.enroll-form__textarea {
+  width: 100%;
+  padding: spacing(1.5) spacing(2);
+  border: 1px solid $color-border;
+  border-radius: 8px;
+  background: $color-bg-default;
+  color: $color-text-primary;
+  font: inherit;
+}
+
+// Breadcrumbs
+.breadcrumbs {
+  @include container;
+  padding-block: spacing(2);
+  font-size: rem(14px);
+}
+
+.breadcrumbs__list {
+  @include flex-row(spacing(1));
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.breadcrumbs__link {
+  color: $color-accent-primary;
+  text-decoration: none;
+}
