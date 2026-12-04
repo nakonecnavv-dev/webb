@@ -108,3 +108,14 @@
   color: $color-accent-primary;
   text-decoration: none;
 }
+
+// Native radio and checkbox controls take the brand accent color
+.enroll-form__radio,
+.enroll-form__checkbox,
+.filters__checkbox {
+  accent-color: $color-accent-primary;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  cursor: pointer;
+}
