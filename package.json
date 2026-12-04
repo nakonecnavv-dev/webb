@@ -1,0 +1,18 @@
+{
+  "name": "learnit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LearnIT: online IT courses catalog (web-technologies lab project)",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --no-error-on-unmatched-pattern",
+    "lint:fix": "eslint . --fix --no-error-on-unmatched-pattern",
+    "styles": "sass styles/scss/main.scss styles/scss/main.css"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "sass": "^1.80.0"
+  }
+}
