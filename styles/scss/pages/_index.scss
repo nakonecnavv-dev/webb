@@ -251,3 +251,97 @@
     }
   }
 }
+
+// Sign in
+.page--signin {
+  .auth {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(2);
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    padding: spacing(4) spacing(3);
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: $color-bg-default;
+
+    @include respond-to(desktop) {
+      margin-inline: 0;
+    }
+  }
+
+  .auth__title {
+    @include heading(h2);
+  }
+
+  .auth__subtitle {
+    font-size: rem(16px);
+    line-height: rem(24px);
+    opacity: 0.85;
+  }
+
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(2);
+  }
+
+  .auth-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: spacing(0.5);
+  }
+
+  .auth-form__field--checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: spacing(1);
+  }
+
+  .auth-form__label {
+    font-size: rem(14px);
+    line-height: rem(20px);
+    font-weight: 600;
+  }
+
+  .auth-form__input {
+    width: 100%;
+    padding: spacing(1.5) spacing(2);
+    border: 1px solid $color-border;
+    border-radius: 8px;
+    background: $color-bg-default;
+    color: $color-text-primary;
+    font: inherit;
+
+    &:focus-visible {
+      outline: 2px solid $color-accent-primary;
+      outline-offset: 2px;
+    }
+  }
+
+  // Native checkbox takes the brand accent color
+  .auth-form__checkbox {
+    accent-color: $color-accent-primary;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .auth-form__submit {
+    @include button-primary;
+    width: 100%;
+  }
+
+  .auth__footer {
+    font-size: rem(14px);
+    line-height: rem(20px);
+    text-align: center;
+  }
+
+  .auth__link {
+    color: $color-accent-primary;
+    font-weight: 600;
+  }
+}

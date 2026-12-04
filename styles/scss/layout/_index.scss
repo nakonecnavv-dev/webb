@@ -42,6 +42,10 @@
   @include button-primary;
 }
 
+.site-header__signin--active {
+  background: $color-primary-hover;
+}
+
 // Main content wrapper
 .main {
   @include container;
