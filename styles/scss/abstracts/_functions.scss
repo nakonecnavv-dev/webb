@@ -1,0 +1,15 @@
+@use 'sass:math';
+@use 'sass:color';
+@use 'variables' as *;
+
+@function rem($px, $base: $base-font-size) {
+  @return math.div($px, $base) * 1rem;
+}
+
+@function spacing($multiplier) {
+  @return $spacing-unit * $multiplier;
+}
+
+@function tint($value, $percent) {
+  @return color.mix(#ffffff, $value, $percent);
+}

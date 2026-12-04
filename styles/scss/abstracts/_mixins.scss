@@ -1,0 +1,79 @@
+@use 'sass:map';
+@use 'variables' as *;
+@use 'functions' as *;
+
+@mixin respond-to($name) {
+  @if $name == tablet {
+    @media (min-width: $breakpoint-tablet) {
+      @content;
+    }
+  } @else if $name == desktop {
+    @media (min-width: $breakpoint-desktop) {
+      @content;
+    }
+  } @else {
+    @error 'Unknown breakpoint: #{$name}';
+  }
+}
+
+@mixin flex-row($gap: 0, $align: center, $justify: flex-start) {
+  display: flex;
+  flex-direction: row;
+  gap: $gap;
+  align-items: $align;
+  justify-content: $justify;
+}
+
+@mixin grid-columns($count: $grid-columns-mobile, $gap: $grid-gutter-mobile) {
+  display: grid;
+  grid-template-columns: repeat($count, minmax(0, 1fr));
+  gap: $gap;
+}
+
+@mixin container {
+  padding-inline: $container-margin-mobile;
+
+  @include respond-to(desktop) {
+    padding-inline: $container-margin-desktop;
+  }
+}
+
+@mixin heading($level) {
+  $scale: map.get($type-scale, $level);
+  $mobile: map.get($scale, mobile);
+  $desktop: map.get($scale, desktop);
+
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: rem(nth($mobile, 1));
+  line-height: rem(nth($mobile, 2));
+
+  @include respond-to(desktop) {
+    font-size: rem(nth($desktop, 1));
+    line-height: rem(nth($desktop, 2));
+  }
+}
+
+@mixin button-primary {
+  display: inline-block;
+  padding: spacing(1.5) spacing(3);
+  border: 0;
+  border-radius: $radius-md;
+  background: $color-accent-primary;
+  color: $color-bg-default;
+  font-family: $font-body;
+  font-size: rem(16px);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primary-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent-secondary;
+    outline-offset: 2px;
+  }
+}
