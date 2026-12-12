@@ -10,7 +10,10 @@
   <body class="page page--home">
     <header class="site-header">
       <a class="site-header__logo" href="index.html" aria-label="LearnIT home">LearnIT</a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="u-visually-hidden">Open menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Home</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="courses.html">Courses</a></li>

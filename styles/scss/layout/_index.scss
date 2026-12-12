@@ -4,6 +4,7 @@
 .site-header {
   @include flex-row(spacing(2), center, space-between);
   @include container;
+  position: relative;
   flex-wrap: wrap;
   padding-block: spacing(2);
   border-bottom: 1px solid $color-border;
@@ -16,11 +17,6 @@
   font-weight: 700;
   color: $color-accent-primary;
   text-decoration: none;
-}
-
-.site-nav__list {
-  @include flex-row(spacing(3), center, flex-start);
-  list-style: none;
 }
 
 .site-nav__link {
@@ -44,6 +40,88 @@
 
 .site-header__signin--active {
   background: $color-primary-hover;
+}
+
+.site-header__burger {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  // Three bars drawn with one pseudo-element and box-shadow
+  &::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 8px;
+    right: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: $color-text-primary;
+    box-shadow:
+      0 -7px 0 $color-text-primary,
+      0 7px 0 $color-text-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent-secondary;
+    outline-offset: 2px;
+  }
+}
+
+.site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: spacing(2) $container-margin-mobile;
+  border-bottom: 1px solid $color-border;
+  background: $color-bg-default;
+  z-index: 10;
+}
+
+.site-nav--open {
+  display: block;
+}
+
+.site-nav__list {
+  flex-direction: column;
+  align-items: stretch;
+  gap: spacing(2);
+}
+
+// From tablet up: single-row header, no burger
+@include respond-to(tablet) {
+  .site-header__burger {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    gap: spacing(3);
+  }
+
+  .site-nav__item--mobile-only {
+    display: none;
+  }
+
+  .site-header__signin {
+    display: inline-block;
+  }
 }
 
 // Main content wrapper

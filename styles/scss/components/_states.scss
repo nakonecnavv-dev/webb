@@ -1,0 +1,74 @@
+@use '../abstracts' as *;
+
+.state,
+.list-status,
+.form-status {
+  padding: spacing(1) spacing(2);
+  border-radius: 8px;
+  font-size: rem(14px);
+  line-height: rem(20px);
+}
+
+.state[data-state='loading'],
+.list-status[data-state='loading'],
+.form-status[data-state='loading'] {
+  opacity: 0.8;
+}
+
+.state[data-state='error'],
+.list-status[data-state='error'],
+.form-status[data-state='error'] {
+  background: #fde8ec;
+  color: $color-primary-hover;
+}
+
+.form-status[data-state='success'] {
+  background: #e8f6ec;
+  color: #1e5d33;
+}
+
+// Pagination buttons
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: spacing(1);
+  list-style: none;
+}
+
+.pagination__button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: spacing(1) spacing(1.5);
+  border: 1px solid $color-border;
+  border-radius: 8px;
+  background: $color-bg-default;
+  color: $color-text-primary;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: $color-accent-primary;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--current {
+    border-color: $color-accent-primary;
+    background: $color-accent-primary;
+    color: $color-bg-default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent-secondary;
+    outline-offset: 2px;
+  }
+}
+
+.enroll-form__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
