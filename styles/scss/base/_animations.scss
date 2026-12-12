@@ -1,0 +1,83 @@
+@use '../abstracts' as *;
+
+// Keyframes
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@mixin animation($name, $duration: 0.4s, $easing: ease-out) {
+  animation: $name $duration $easing both;
+}
+
+// Animation classes
+.u-animate-appear {
+  @include animation(appear, 0.5s);
+}
+
+.u-animate-fade {
+  @include animation(fade, 0.3s);
+}
+
+.u-animate-slide {
+  @include animation(slide, 0.5s);
+}
+
+.course-card,
+.category-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba($color-accent-primary, 0.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-animate-appear,
+  .u-animate-fade,
+  .u-animate-slide {
+    animation: none;
+  }
+
+  .course-card,
+  .category-card {
+    transition: none;
+  }
+
+  .course-card:hover,
+  .category-card:hover {
+    transform: none;
+  }
+}

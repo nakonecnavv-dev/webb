@@ -1,0 +1,37 @@
+// Colors
+$color-bg-default: #ffffff;
+$color-bg-surface: #fdf2f4;
+$color-text-primary: #4e2129;
+$color-accent-primary: #be3455;
+$color-accent-secondary: #f4a7b9;
+$color-border: #ebcbd2;
+$color-primary-hover: #9f2a47;
+
+// Typography
+$font-heading: 'Manrope', sans-serif;
+$font-body: 'Inter', sans-serif;
+$base-font-size: 16px;
+
+// Heading scale
+$type-scale: (
+  h1: (mobile: (32px, 40px), desktop: (48px, 56px)),
+  h2: (mobile: (24px, 32px), desktop: (32px, 40px)),
+  h3: (mobile: (20px, 28px), desktop: (24px, 32px)),
+);
+
+// Breakpoints
+$breakpoint-mobile: 360px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1280px;
+
+// Grid
+$grid-columns-desktop: 12;
+$grid-gutter-desktop: 24px;
+$container-margin-desktop: 120px;
+$grid-columns-mobile: 4;
+$grid-gutter-mobile: 16px;
+$container-margin-mobile: 16px;
+
+// Spacing and shape
+$spacing-unit: 8px;
+$radius-md: 12px;

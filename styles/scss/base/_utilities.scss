@@ -1,0 +1,66 @@
+@use '../abstracts' as *;
+
+$spacing-steps: 0, 1, 2, 3, 4, 6;
+
+@each $step in $spacing-steps {
+  .u-m-#{$step} {
+    margin: spacing($step) !important;
+  }
+
+  .u-p-#{$step} {
+    padding: spacing($step) !important;
+  }
+
+  .u-mt-#{$step} {
+    margin-top: spacing($step) !important;
+  }
+
+  .u-mb-#{$step} {
+    margin-bottom: spacing($step) !important;
+  }
+
+  .u-mx-#{$step} {
+    margin-inline: spacing($step) !important;
+  }
+
+  .u-py-#{$step} {
+    padding-block: spacing($step) !important;
+  }
+}
+
+// Visibility utilities
+.u-hidden {
+  display: none !important;
+}
+
+// Visually hidden 
+.u-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Show or hide by breakpoint
+.u-hidden-mobile {
+  @media (max-width: #{$breakpoint-tablet - 1px}) {
+    display: none !important;
+  }
+}
+
+.u-hidden-tablet-up {
+  @include respond-to(tablet) {
+    display: none !important;
+  }
+}
+
+.u-hidden-desktop-up {
+  @include respond-to(desktop) {
+    display: none !important;
+  }
+}

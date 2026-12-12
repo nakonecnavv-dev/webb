@@ -1,0 +1,46 @@
+@use '../abstracts' as *;
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #000 !important;
+  }
+
+  .site-header__signin,
+  .site-nav,
+  .site-footer,
+  .filters,
+  .search,
+  .breadcrumbs,
+  .purchase,
+  .hero__button,
+  .course-card__link,
+  .summary__link,
+  .enroll-form__submit,
+  .u-hidden-print {
+    display: none !important;
+  }
+
+  .main {
+    gap: spacing(3);
+    padding: 0;
+  }
+
+  .course-card,
+  .course,
+  .review {
+    break-inside: avoid;
+  }
+
+  img {
+    max-width: 100% !important;
+  }
+
+  a[href]::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+  }
+}

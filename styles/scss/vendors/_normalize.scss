@@ -1,0 +1,33 @@
+html {
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  font-family: inherit;
+  font-size: 100%;
+  line-height: 1.15;
+}
+
+button,
+[type='button'],
+[type='submit'] {
+  -webkit-appearance: button;
+  appearance: button;
+}
+
+fieldset {
+  min-width: 0;
+}
+
+[hidden] {
+  display: none;
+}
